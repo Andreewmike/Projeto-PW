@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papel & Ideia - Início</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body onload="iniciarPagina('inicio')">
+    <header>
+        <div class="menu">
+            <a class="marca" href="index.html"><span class="logo">P</span> Papel & Ideia</a>
+            <nav aria-label="Menu principal">
+                <a href="index.html" aria-current="page">Início</a>
+                <a href="cadastro.html">Cadastro / acesso</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="carrinho.html">Carrinho</a>
+            </nav>
+        </div>
+        <p id="usuarioAtual" class="usuario"></p>
+    </header>
+    <main>
+        <p id="avisoArmazenamento" class="mensagem" role="status"></p>
+        <section class="apresentacao">
+            <p class="categoria">SUA PAPELARIA</p>
+            <h1>Uma boa ideia começa no papel.</h1>
+            <p>Materiais para estudar, escrever e criar. Conheça nossos produtos.</p>
+        </section>
+        <h2>Todos os produtos</h2>
+        <div id="listaInicio" class="lista-produtos"></div>
+    </main>
+    <footer>Papel & Ideia | Trabalho de Programação Web</footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papel & Ideia - Detalhe do produto</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body onload="iniciarPagina('detalhe')">
+    <header>
+        <div class="menu">
+            <a class="marca" href="index.html"><span class="logo">P</span> Papel & Ideia</a>
+            <nav aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="cadastro.html">Cadastro / acesso</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="carrinho.html">Carrinho</a>
+            </nav>
+        </div>
+        <p id="usuarioAtual" class="usuario"></p>
+    </header>
+    <main>
+        <p id="avisoArmazenamento" class="mensagem" role="status"></p>
+        <p><a href="index.html">Voltar para o início</a></p>
+        <section id="detalheProduto" class="painel colunas" hidden>
+            <img id="imagemDetalhe" class="imagem-detalhe" src="imagens/indisponivel.svg" alt="Imagem do produto" onerror="imagemIndisponivel(this)">
+            <div class="informacoes">
+                <p id="categoriaDetalhe" class="categoria"></p>
+                <h1 id="nomeDetalhe"></h1>
+                <p id="descricaoDetalhe" class="descricao"></p>
+                <p id="precoDetalhe" class="preco"></p>
+                <form onsubmit="comprar(); return false;" novalidate>
+                    <p><label for="quantidadeProduto">Quantidade</label><input type="number" id="quantidadeProduto" min="1" step="1" value="1" required></p>
+                    <button type="submit">Comprar</button>
+                </form>
+            </div>
+        </section>
+        <p id="mensagemDetalhe" class="mensagem" role="status"></p>
+        <p id="linkCarrinho" hidden><a class="botao secundario" href="carrinho.html">Ir para o carrinho</a></p>
+    </main>
+    <footer>Papel & Ideia | Trabalho de Programação Web</footer>
+</body>
+</html>

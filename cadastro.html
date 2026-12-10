@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papel & Ideia - Cadastro e acesso</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body onload="iniciarPagina('cadastro')">
+    <header>
+        <div class="menu">
+            <a class="marca" href="index.html"><span class="logo">P</span> Papel & Ideia</a>
+            <nav aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="cadastro.html" aria-current="page">Cadastro / acesso</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="carrinho.html">Carrinho</a>
+            </nav>
+        </div>
+        <p id="usuarioAtual" class="usuario"></p>
+    </header>
+    <main>
+        <p id="avisoArmazenamento" class="mensagem" role="status"></p>
+        <h1>Sua conta</h1>
+        <p>Cadastre seu nome e e-mail para experimentar o acesso.</p>
+        <p class="aviso">Simulação didática: a senha para todos é <strong>teste123</strong>. Não use senhas reais ou dados sensíveis.</p>
+        <div class="colunas">
+            <section class="painel">
+                <h2>Criar cadastro</h2>
+                <form id="formCadastro" onsubmit="cadastrarUsuario(); return false;" novalidate>
+                    <p><label for="nomeUsuario">Nome</label><input type="text" id="nomeUsuario" autocomplete="name" required></p>
+                    <p><label for="emailCadastro">E-mail</label><input type="email" id="emailCadastro" autocomplete="email" required></p>
+                    <button type="submit">Cadastrar</button>
+                </form>
+                <p id="mensagemCadastro" class="mensagem" role="status"></p>
+            </section>
+            <section class="painel">
+                <h2>Acessar</h2>
+                <form id="formAcesso" onsubmit="entrar(); return false;" novalidate>
+                    <p><label for="emailAcesso">E-mail cadastrado</label><input type="email" id="emailAcesso" autocomplete="email" required></p>
+                    <p><label for="senhaAcesso">Senha demonstrativa</label><input type="password" id="senhaAcesso" autocomplete="off" required></p>
+                    <button type="submit">Entrar</button>
+                    <button type="button" class="secundario" id="botaoSair" onclick="sair()" hidden>Sair</button>
+                </form>
+                <p id="mensagemAcesso" class="mensagem" role="status"></p>
+            </section>
+        </div>
+    </main>
+    <footer>Papel & Ideia | Trabalho de Programação Web</footer>
+</body>
+</html>

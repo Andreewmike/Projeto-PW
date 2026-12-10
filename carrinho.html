@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papel & Ideia - Carrinho</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body onload="iniciarPagina('carrinho')">
+    <header>
+        <div class="menu">
+            <a class="marca" href="index.html"><span class="logo">P</span> Papel & Ideia</a>
+            <nav aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="cadastro.html">Cadastro / acesso</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="carrinho.html" aria-current="page">Carrinho</a>
+            </nav>
+        </div>
+        <p id="usuarioAtual" class="usuario"></p>
+    </header>
+    <main>
+        <p id="avisoArmazenamento" class="mensagem" role="status"></p>
+        <h1>Meu carrinho</h1>
+        <p>Confira os produtos adicionados.</p>
+        <div class="colunas">
+            <section class="itens-carrinho">
+                <h2>Produtos no carrinho</h2>
+                <div id="listaCarrinho"></div>
+                <p id="mensagemCarrinho" class="mensagem" role="status"></p>
+            </section>
+            <aside class="painel resumo">
+                <h2>Resumo</h2>
+                <p>Total de unidades: <strong id="totalUnidades">0</strong></p>
+                <p class="preco">Total: <span id="totalCarrinho">R$ 0,00</span></p>
+                <p class="ajuda">Para adicionar um produto, abra o detalhe dele na página inicial.</p>
+                <a href="index.html">Continuar escolhendo</a>
+            </aside>
+        </div>
+    </main>
+    <footer>Papel & Ideia | Trabalho de Programação Web</footer>
+</body>
+</html>

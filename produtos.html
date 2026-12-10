@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papel & Ideia - Produtos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body onload="iniciarPagina('produtos')">
+    <header>
+        <div class="menu">
+            <a class="marca" href="index.html"><span class="logo">P</span> Papel & Ideia</a>
+            <nav aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="cadastro.html">Cadastro / acesso</a>
+                <a href="produtos.html" aria-current="page">Produtos</a>
+                <a href="carrinho.html">Carrinho</a>
+            </nav>
+        </div>
+        <p id="usuarioAtual" class="usuario"></p>
+    </header>
+    <main>
+        <p id="avisoArmazenamento" class="mensagem" role="status"></p>
+        <h1>Cadastro de produtos</h1>
+        <p>Cadastre os materiais que aparecerão na página inicial.</p>
+        <div class="colunas">
+            <section class="painel formulario-produto">
+                <h2>Novo produto</h2>
+                <form id="formProduto" onsubmit="cadastrarProduto(); return false;" novalidate>
+                    <p><label for="nomeProduto">Nome do produto</label><input type="text" id="nomeProduto" required></p>
+                    <p><label for="categoriaProduto">Categoria</label><input type="text" id="categoriaProduto" placeholder="Papelaria" required></p>
+                    <p><label for="precoProduto">Preço unitário (R$)</label><input type="text" id="precoProduto" inputmode="decimal" placeholder="20,00" required></p>
+                    <p><label for="imagemProduto">Caminho da imagem</label><input type="text" id="imagemProduto" list="imagensDisponiveis" placeholder="imagens/caderno.svg" oninput="atualizarPrevia()" required></p>
+                    <datalist id="imagensDisponiveis">
+                        <option value="imagens/caderno.svg"></option>
+                        <option value="imagens/caneta.svg"></option>
+                        <option value="imagens/lapis.svg"></option>
+                    </datalist>
+                    <p class="ajuda">Imagens incluídas: imagens/caderno.svg, imagens/caneta.svg e imagens/lapis.svg. Você também pode colocar outra imagem na pasta imagens.</p>
+                    <p><label for="descricaoProduto">Descrição</label><textarea id="descricaoProduto" rows="3" required></textarea></p>
+                    <button type="submit">Cadastrar produto</button>
+                </form>
+                <p id="mensagemProduto" class="mensagem" role="status"></p>
+            </section>
+            <aside class="painel previa">
+                <h2>Prévia da imagem</h2>
+                <img id="previaImagem" src="imagens/indisponivel.svg" alt="Prévia: nenhuma imagem selecionada" onerror="imagemIndisponivel(this)">
+                <p id="mensagemPrevia" class="ajuda" role="status">Informe o caminho de uma imagem local.</p>
+            </aside>
+        </div>
+        <h2>Produtos cadastrados</h2>
+        <div id="listaCadastro"></div>
+    </main>
+    <footer>Papel & Ideia | Trabalho de Programação Web</footer>
+</body>
+</html>
