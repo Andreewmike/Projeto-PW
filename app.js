@@ -57,15 +57,6 @@ function mostrarMensagem(id, texto, erro) {
     }
 }
 
-function criarTexto(tipo, texto, classe) {
-    var elemento = document.createElement(tipo);
-    elemento.textContent = texto;
-    if (classe) {
-        elemento.className = classe;
-    }
-    return elemento;
-}
-
 function formatarPreco(valor) {
     return "R$ " + valor.toFixed(2).replace(".", ",");
 }
@@ -83,28 +74,27 @@ function cadastrarUsuario() {
     var email = document.getElementById("emailCadastro").value.trim().toLowerCase();
     var usuarios = lerDados(chaveUsuarios);
 
-    try {
-        if (nome == "" || email == "") {
-            throw "Preencha o nome e o e-mail.";
+    if (nome == "" || email == "") {
+        mostrarMensagem("mensagemCadastro", "Preencha o nome e o e-mail.", true);
+        return;
+    }
+    if (!emailValido(email)) {
+        mostrarMensagem("mensagemCadastro", "Digite um e-mail válido, como nome@exemplo.com.", true);
+        return;
+    }
+    for (var i = 0; i < usuarios.length; i++) {
+        if (usuarios[i].email == email) {
+            mostrarMensagem("mensagemCadastro", "Este e-mail já está cadastrado. Use o formulário de acesso.", true);
+            return;
         }
-        if (!emailValido(email)) {
-            throw "Digite um e-mail válido, como nome@exemplo.com.";
-        }
-        for (var i = 0; i < usuarios.length; i++) {
-            if (usuarios[i].email == email) {
-                throw "Este e-mail já está cadastrado. Use o formulário de acesso.";
-            }
-        }
+    }
 
-        var usuario = { nome: nome, email: email };
-        usuarios.push(usuario);
-        if (salvarDados(chaveUsuarios, usuarios)) {
-            document.getElementById("formCadastro").reset();
-            document.getElementById("emailAcesso").value = email;
-            mostrarMensagem("mensagemCadastro", "Cadastro realizado! Entre com seu e-mail e a senha teste123.", false);
-        }
-    } catch (erro) {
-        mostrarMensagem("mensagemCadastro", erro, true);
+    var usuario = { nome: nome, email: email };
+    usuarios.push(usuario);
+    if (salvarDados(chaveUsuarios, usuarios)) {
+        document.getElementById("formCadastro").reset();
+        document.getElementById("emailAcesso").value = email;
+        mostrarMensagem("mensagemCadastro", "Cadastro realizado! Entre com seu e-mail e a senha teste123.", false);
     }
 }
 
@@ -114,32 +104,32 @@ function entrar() {
     var usuarios = lerDados(chaveUsuarios);
     var usuario = null;
 
-    try {
-        if (email == "" || senha == "") {
-            throw "Preencha o e-mail e a senha demonstrativa.";
+    if (email == "" || senha == "") {
+        mostrarMensagem("mensagemAcesso", "Preencha o e-mail e a senha demonstrativa.", true);
+        return;
+    }
+    if (!emailValido(email)) {
+        mostrarMensagem("mensagemAcesso", "Digite um e-mail válido.", true);
+        return;
+    }
+    for (var i = 0; i < usuarios.length; i++) {
+        if (usuarios[i].email == email) {
+            usuario = usuarios[i];
         }
-        if (!emailValido(email)) {
-            throw "Digite um e-mail válido.";
-        }
-        for (var i = 0; i < usuarios.length; i++) {
-            if (usuarios[i].email == email) {
-                usuario = usuarios[i];
-            }
-        }
-        if (usuario == null) {
-            throw "E-mail não cadastrado. Faça seu cadastro primeiro.";
-        }
-        if (senha != senhaDemonstrativa) {
-            throw "Senha incorreta. A senha demonstrativa é teste123.";
-        }
+    }
+    if (usuario == null) {
+        mostrarMensagem("mensagemAcesso", "E-mail não cadastrado. Faça seu cadastro primeiro.", true);
+        return;
+    }
+    if (senha != senhaDemonstrativa) {
+        mostrarMensagem("mensagemAcesso", "Senha incorreta. A senha demonstrativa é teste123.", true);
+        return;
+    }
 
-        if (salvarDados(chaveSessao, [usuario])) {
-            document.getElementById("senhaAcesso").value = "";
-            mostrarUsuario();
-            mostrarMensagem("mensagemAcesso", "Bem-vindo(a), " + usuario.nome + "!", false);
-        }
-    } catch (erro) {
-        mostrarMensagem("mensagemAcesso", erro, true);
+    if (salvarDados(chaveSessao, [usuario])) {
+        document.getElementById("senhaAcesso").value = "";
+        mostrarUsuario();
+        mostrarMensagem("mensagemAcesso", "Bem-vindo(a), " + usuario.nome + "!", false);
     }
 }
 
@@ -166,15 +156,6 @@ function sair() {
     }
 }
 
-function caminhoImagemValido(caminho) {
-    var caminhoMinusculo = caminho.toLowerCase();
-    var extensao = caminhoMinusculo.substring(caminhoMinusculo.lastIndexOf("."));
-    return caminho.indexOf("imagens/") == 0 && caminho.indexOf("..") == -1 &&
-        caminho.indexOf(":") == -1 && caminho.indexOf("\\") == -1 &&
-        (extensao == ".svg" || extensao == ".png" || extensao == ".jpg" ||
-        extensao == ".jpeg" || extensao == ".webp" || extensao == ".gif");
-}
-
 function imagemIndisponivel(imagem) {
     imagem.onerror = null;
     imagem.src = "imagens/indisponivel.svg";
@@ -190,7 +171,7 @@ function criarImagem(caminho, nome) {
     imagem.onerror = function () {
         imagemIndisponivel(this);
     };
-    if (caminhoImagemValido(caminho)) {
+    if (caminho != "") {
         imagem.src = caminho;
     } else {
         imagemIndisponivel(imagem);
@@ -204,26 +185,27 @@ function atualizarPrevia() {
     imagem.onerror = function () {
         imagemIndisponivel(this);
     };
-    if (caminhoImagemValido(caminho)) {
+    if (caminho != "") {
         imagem.alt = "Prévia da imagem do produto";
         document.getElementById("mensagemPrevia").textContent = "Prévia da imagem informada. Se não aparecer, confira o arquivo.";
         imagem.src = caminho;
     } else {
         imagemIndisponivel(imagem);
-        if (caminho == "") {
-            document.getElementById("mensagemPrevia").textContent = "Informe o caminho de uma imagem local.";
-        }
+        document.getElementById("mensagemPrevia").textContent = "Informe o caminho de uma imagem local.";
     }
 }
 
 function gerarId() {
-    var ultimoId = Number(localStorage.getItem("papelIdeia_ultimoId"));
-    var id = new Date().getTime();
-    if (id <= ultimoId) {
-        id = ultimoId + 1;
+    var ultimoId = Number(localStorage.getItem("papelIdeia_ultimoId")) || 0;
+    var produtos = lerDados(chaveProdutos);
+    for (var i = 0; i < produtos.length; i++) {
+        if (produtos[i].id > ultimoId) {
+            ultimoId = produtos[i].id;
+        }
     }
-    localStorage.setItem("papelIdeia_ultimoId", id);
-    return id;
+    ultimoId++;
+    localStorage.setItem("papelIdeia_ultimoId", ultimoId);
+    return ultimoId;
 }
 
 function cadastrarProduto() {
@@ -236,13 +218,12 @@ function cadastrarProduto() {
 
     try {
         if (nome == "" || categoria == "" || descricao == "" || precoTexto == "" || imagem == "") {
-            throw "Preencha nome, categoria, descrição, preço e caminho da imagem.";
+            mostrarMensagem("mensagemProduto", "Preencha nome, categoria, descrição, preço e caminho da imagem.", true);
+            return;
         }
         if (isNaN(preco) || !isFinite(preco) || preco < 0) {
-            throw "Informe um preço válido, igual ou maior que zero.";
-        }
-        if (!caminhoImagemValido(imagem)) {
-            throw "Use um caminho local como imagens/caderno.svg ou imagens/foto.png.";
+            mostrarMensagem("mensagemProduto", "Informe um preço válido, igual ou maior que zero.", true);
+            return;
         }
 
         var produtos = lerDados(chaveProdutos);
@@ -255,7 +236,8 @@ function cadastrarProduto() {
             imagem: imagem
         };
         if (!isFinite(produto.preco)) {
-            throw "O preço informado é muito alto.";
+            mostrarMensagem("mensagemProduto", "O preço informado é muito alto.", true);
+            return;
         }
         produtos.push(produto);
         if (salvarDados(chaveProdutos, produtos)) {
@@ -265,7 +247,7 @@ function cadastrarProduto() {
             mostrarMensagem("mensagemProduto", "Produto cadastrado! Ele já aparece na página inicial.", false);
         }
     } catch (erro) {
-        mostrarMensagem("mensagemProduto", erro, true);
+        mostrarMensagem("mensagemProduto", "Não foi possível cadastrar o produto. Confira o armazenamento do navegador.", true);
     }
 }
 
@@ -274,17 +256,29 @@ function mostrarInicio() {
     var lista = document.getElementById("listaInicio");
     lista.textContent = "";
     if (produtos.length == 0) {
-        lista.appendChild(criarTexto("p", "Ainda não há produtos. Acesse Produtos para cadastrar o primeiro material.", "vazio"));
+        var mensagemVaziaInicio = document.createElement("p");
+        mensagemVaziaInicio.textContent = "Ainda não há produtos. Acesse Produtos para cadastrar o primeiro material.";
+        mensagemVaziaInicio.className = "vazio";
+        lista.appendChild(mensagemVaziaInicio);
     }
     for (var i = 0; i < produtos.length; i++) {
         var produto = produtos[i];
         var bloco = document.createElement("article");
         bloco.className = "produto";
         bloco.appendChild(criarImagem(produto.imagem, produto.nome));
-        bloco.appendChild(criarTexto("p", produto.categoria, "categoria"));
-        bloco.appendChild(criarTexto("h3", produto.nome));
-        bloco.appendChild(criarTexto("p", formatarPreco(produto.preco)));
-        var link = criarTexto("a", "Ver produto", "botao secundario");
+        var categoria = document.createElement("p");
+        categoria.textContent = produto.categoria;
+        categoria.className = "categoria";
+        bloco.appendChild(categoria);
+        var nome = document.createElement("h3");
+        nome.textContent = produto.nome;
+        bloco.appendChild(nome);
+        var preco = document.createElement("p");
+        preco.textContent = formatarPreco(produto.preco);
+        bloco.appendChild(preco);
+        var link = document.createElement("a");
+        link.textContent = "Ver produto";
+        link.className = "botao secundario";
         link.href = "detalhe.html?id=" + produto.id;
         bloco.appendChild(link);
         lista.appendChild(bloco);
@@ -296,7 +290,10 @@ function mostrarProdutos() {
     var lista = document.getElementById("listaCadastro");
     lista.textContent = "";
     if (produtos.length == 0) {
-        lista.appendChild(criarTexto("p", "Nenhum produto cadastrado.", "vazio"));
+        var mensagemVaziaProdutos = document.createElement("p");
+        mensagemVaziaProdutos.textContent = "Nenhum produto cadastrado.";
+        mensagemVaziaProdutos.className = "vazio";
+        lista.appendChild(mensagemVaziaProdutos);
     }
     for (var i = 0; i < produtos.length; i++) {
         var produto = produtos[i];
@@ -305,11 +302,19 @@ function mostrarProdutos() {
         linha.appendChild(criarImagem(produto.imagem, produto.nome));
         var dados = document.createElement("div");
         dados.className = "dados-produto";
-        dados.appendChild(criarTexto("h3", produto.nome));
-        dados.appendChild(criarTexto("p", produto.categoria));
-        dados.appendChild(criarTexto("p", formatarPreco(produto.preco)));
+        var nome = document.createElement("h3");
+        nome.textContent = produto.nome;
+        dados.appendChild(nome);
+        var categoria = document.createElement("p");
+        categoria.textContent = produto.categoria;
+        dados.appendChild(categoria);
+        var preco = document.createElement("p");
+        preco.textContent = formatarPreco(produto.preco);
+        dados.appendChild(preco);
         linha.appendChild(dados);
-        var botao = criarTexto("button", "Remover", "remover");
+        var botao = document.createElement("button");
+        botao.textContent = "Remover";
+        botao.className = "remover";
         botao.type = "button";
         botao.value = produto.id;
         botao.onclick = function () {
@@ -360,7 +365,7 @@ function mostrarDetalhe() {
     var imagem = document.getElementById("imagemDetalhe");
     imagem.alt = "Imagem de " + produtoAtual.nome;
     imagem.onerror = function () { imagemIndisponivel(this); };
-    if (caminhoImagemValido(produtoAtual.imagem)) {
+    if (produtoAtual.imagem != "") {
         imagem.src = produtoAtual.imagem;
     } else {
         imagemIndisponivel(imagem);
@@ -369,41 +374,40 @@ function mostrarDetalhe() {
 
 function comprar() {
     var quantidade = Number(document.getElementById("quantidadeProduto").value);
-    try {
-        mostrarDetalhe();
-        if (produtoAtual == null) {
-            throw "Este produto não está mais disponível no catálogo.";
-        }
-        if (!Number.isSafeInteger(quantidade) || quantidade <= 0) {
-            throw "Informe uma quantidade inteira maior que zero.";
-        }
-        var carrinho = lerDados(chaveCarrinho);
-        var encontrado = false;
-        for (var i = 0; i < carrinho.length; i++) {
-            if (carrinho[i].produtoId == produtoAtual.id) {
-                if (!Number.isSafeInteger(carrinho[i].quantidade + quantidade)) {
-                    throw "A quantidade informada é muito alta.";
-                }
-                carrinho[i].quantidade += quantidade;
-                encontrado = true;
+    mostrarDetalhe();
+    if (produtoAtual == null) {
+        mostrarMensagem("mensagemDetalhe", "Este produto não está mais disponível no catálogo.", true);
+        return;
+    }
+    if (!Number.isSafeInteger(quantidade) || quantidade <= 0) {
+        mostrarMensagem("mensagemDetalhe", "Informe uma quantidade inteira maior que zero.", true);
+        return;
+    }
+    var carrinho = lerDados(chaveCarrinho);
+    var encontrado = false;
+    for (var i = 0; i < carrinho.length; i++) {
+        if (carrinho[i].produtoId == produtoAtual.id) {
+            if (!Number.isSafeInteger(carrinho[i].quantidade + quantidade)) {
+                mostrarMensagem("mensagemDetalhe", "A quantidade informada é muito alta.", true);
+                return;
             }
+            carrinho[i].quantidade += quantidade;
+            encontrado = true;
         }
-        if (!encontrado) {
-            var item = {
-                produtoId: produtoAtual.id,
-                nome: produtoAtual.nome,
-                preco: produtoAtual.preco,
-                quantidade: quantidade,
-                imagem: produtoAtual.imagem
-            };
-            carrinho.push(item);
-        }
-        if (salvarDados(chaveCarrinho, carrinho)) {
-            mostrarMensagem("mensagemDetalhe", "Produto adicionado ao carrinho! Quantidade adicionada: " + quantidade + ".", false);
-            document.getElementById("linkCarrinho").hidden = false;
-        }
-    } catch (erro) {
-        mostrarMensagem("mensagemDetalhe", erro, true);
+    }
+    if (!encontrado) {
+        var item = {
+            produtoId: produtoAtual.id,
+            nome: produtoAtual.nome,
+            preco: produtoAtual.preco,
+            quantidade: quantidade,
+            imagem: produtoAtual.imagem
+        };
+        carrinho.push(item);
+    }
+    if (salvarDados(chaveCarrinho, carrinho)) {
+        mostrarMensagem("mensagemDetalhe", "Produto adicionado ao carrinho! Quantidade adicionada: " + quantidade + ".", false);
+        document.getElementById("linkCarrinho").hidden = false;
     }
 }
 
@@ -414,7 +418,10 @@ function mostrarCarrinho() {
     var unidades = 0;
     lista.textContent = "";
     if (carrinho.length == 0) {
-        lista.appendChild(criarTexto("p", "Seu carrinho está vazio.", "vazio"));
+        var mensagemVaziaCarrinho = document.createElement("p");
+        mensagemVaziaCarrinho.textContent = "Seu carrinho está vazio.";
+        mensagemVaziaCarrinho.className = "vazio";
+        lista.appendChild(mensagemVaziaCarrinho);
     }
     for (var i = 0; i < carrinho.length; i++) {
         var item = carrinho[i];
@@ -426,12 +433,22 @@ function mostrarCarrinho() {
         linha.appendChild(criarImagem(item.imagem, item.nome));
         var dados = document.createElement("div");
         dados.className = "dados-produto";
-        dados.appendChild(criarTexto("h3", item.nome));
-        dados.appendChild(criarTexto("p", "Preço unitário: " + formatarPreco(item.preco)));
-        dados.appendChild(criarTexto("p", "Quantidade: " + item.quantidade));
-        dados.appendChild(criarTexto("p", "Subtotal: " + formatarPreco(subtotalCentavos / 100)));
+        var nome = document.createElement("h3");
+        nome.textContent = item.nome;
+        dados.appendChild(nome);
+        var precoUnitario = document.createElement("p");
+        precoUnitario.textContent = "Preço unitário: " + formatarPreco(item.preco);
+        dados.appendChild(precoUnitario);
+        var quantidade = document.createElement("p");
+        quantidade.textContent = "Quantidade: " + item.quantidade;
+        dados.appendChild(quantidade);
+        var subtotal = document.createElement("p");
+        subtotal.textContent = "Subtotal: " + formatarPreco(subtotalCentavos / 100);
+        dados.appendChild(subtotal);
         linha.appendChild(dados);
-        var botao = criarTexto("button", "Remover", "remover");
+        var botao = document.createElement("button");
+        botao.textContent = "Remover";
+        botao.className = "remover";
         botao.type = "button";
         botao.value = item.produtoId;
         botao.onclick = function () {

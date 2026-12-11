@@ -1,10 +1,11 @@
-# Papel & Ideia
+# Folha Certa
 
 ## Integrantes
 
 - Andrew Mike Borba
 - Higor dos Anjos
 - Vinicius Vieira
+- Henrique Coelho
 
 ## Tema
 

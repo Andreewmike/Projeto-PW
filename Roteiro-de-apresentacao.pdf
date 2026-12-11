@@ -1,0 +1,98 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [ 6 0 R 8 0 R ] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3599 >>
+stream
+BT /F2 14 Tf 50 800 Td (1. Apresentação do projeto) Tj ET
+BT /F1 10 Tf 50 776 Td (O Folha Certa é uma papelaria virtual demonstrativa. O usuário pode cadastrar uma conta,) Tj ET
+BT /F1 10 Tf 50 761 Td (cadastrar produtos, consultar detalhes e simular compras em um carrinho.) Tj ET
+BT /F1 10 Tf 50 739 Td (O projeto usa HTML para as páginas, CSS para a aparência e JavaScript para as) Tj ET
+BT /F1 10 Tf 50 724 Td (funcionalidades. Os dados ficam no localStorage do navegador.) Tj ET
+BT /F2 14 Tf 50 695 Td (2. Como abrir e demonstrar) Tj ET
+BT /F1 10 Tf 50 671 Td (Abra index.html no navegador. No menu, acesse Cadastro / acesso, Produtos e Carrinho. A) Tj ET
+BT /F1 10 Tf 50 656 Td (página de detalhe é acessada pelo botão Ver produto na página inicial.) Tj ET
+BT /F1 10 Tf 50 634 Td (Cadastre um usuário e entre com o e-mail cadastrado e a senha demonstrativa teste123.) Tj ET
+BT /F1 10 Tf 50 619 Td (Cadastre Caderno por R$ 20,00 e Caneta por R$ 5,00, preenchendo os demais campos e as) Tj ET
+BT /F1 10 Tf 50 604 Td (imagens indicadas.) Tj ET
+BT /F1 10 Tf 50 582 Td (Na página inicial, abra o Caderno e compre 2; depois abra a Caneta e compre 3. O) Tj ET
+BT /F1 10 Tf 50 567 Td (carrinho deve mostrar 5 unidades e R$ 55,00. Recarregue a página, remova a Caneta e) Tj ET
+BT /F1 10 Tf 50 552 Td (confira 2 unidades e R$ 40,00.) Tj ET
+BT /F2 14 Tf 50 523 Td (3. Organização dos arquivos) Tj ET
+BT /F1 10 Tf 50 499 Td (index.html: página inicial e catálogo. cadastro.html: cadastro e acesso. produtos.html:) Tj ET
+BT /F1 10 Tf 50 484 Td (cadastro e lista de produtos.) Tj ET
+BT /F1 10 Tf 50 462 Td (detalhe.html: informações e botão Comprar. carrinho.html: itens e resumo. style.css:) Tj ET
+BT /F1 10 Tf 50 447 Td (cores, tamanhos, posicionamento e adaptação para telas menores.) Tj ET
+BT /F1 10 Tf 50 425 Td (app.js: funções usadas pelas páginas. A pasta imagens contém os arquivos usados pelos) Tj ET
+BT /F1 10 Tf 50 410 Td (produtos e a imagem de substituição.) Tj ET
+BT /F2 14 Tf 50 381 Td (4. Funções de apoio e usuários) Tj ET
+BT /F1 10 Tf 50 357 Td (iniciarPagina \(app.js, linha 8\): identifica a página aberta e chama a função que) Tj ET
+BT /F1 10 Tf 50 342 Td (preenche seu conteúdo.) Tj ET
+BT /F1 10 Tf 50 320 Td (lerDados e salvarDados \(linhas 22 e 40\): leem e gravam listas no localStorage usando) Tj ET
+BT /F1 10 Tf 50 305 Td (JSON. O tratamento de erro informa problemas de armazenamento.) Tj ET
+BT /F1 10 Tf 50 283 Td (mostrarMensagem, formatarPreco e emailValido \(linhas 50, 60 e 64\): exibem mensagens,) Tj ET
+BT /F1 10 Tf 50 268 Td (formatam valores e verificam o e-mail.) Tj ET
+BT /F1 10 Tf 50 246 Td (cadastrarUsuario e entrar \(linhas 72 e 101\): conferem os campos, cadastram o usuário e) Tj ET
+BT /F1 10 Tf 50 231 Td (validam o acesso. A senha é uma simulação, não uma proteção real.) Tj ET
+BT /F1 10 Tf 50 209 Td (mostrarUsuario e sair \(linhas 136 e 149\): mostram o nome da sessão e permitem sair.) Tj ET
+BT /F2 14 Tf 50 180 Td (5. Produtos, imagens e carrinho) Tj ET
+BT /F1 10 Tf 50 156 Td (imagemIndisponivel, criarImagem e atualizarPrevia \(linhas 159, 168 e 182\): criam) Tj ET
+BT /F1 10 Tf 50 141 Td (imagens, atualizam a prévia e tratam falhas de carregamento.) Tj ET
+BT /F1 10 Tf 50 119 Td (gerarId e cadastrarProduto \(linhas 198 e 211\): geram um número para identificar o) Tj ET
+BT /F1 10 Tf 50 104 Td (produto, validam os campos e salvam o cadastro.) Tj ET
+BT /F1 10 Tf 50 82 Td (mostrarInicio, mostrarProdutos e removerProduto \(linhas 254, 288 e 328\): exibem o) Tj ET
+BT /F1 10 Tf 50 67 Td (catálogo e permitem remover um produto após confirmação.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1267 >>
+stream
+BT /F1 10 Tf 50 793 Td (mostrarDetalhe e comprar \(linhas 345 e 375\): encontram o produto pelo ID do link e) Tj ET
+BT /F1 10 Tf 50 778 Td (adicionam a quantidade escolhida ao carrinho.) Tj ET
+BT /F1 10 Tf 50 756 Td (mostrarCarrinho e removerDoCarrinho \(linhas 414 e 464\): exibem itens, calculam totais em) Tj ET
+BT /F1 10 Tf 50 741 Td (centavos e removem um item após confirmação.) Tj ET
+BT /F2 14 Tf 50 712 Td (6. Como explicar o funcionamento) Tj ET
+BT /F1 10 Tf 50 688 Td (Mostre um formulário no HTML e a função correspondente em app.js. Explique que) Tj ET
+BT /F1 10 Tf 50 673 Td (getElementById encontra o campo, value lê seu conteúdo e if verifica se o valor é) Tj ET
+BT /F1 10 Tf 50 658 Td (válido.) Tj ET
+BT /F1 10 Tf 50 636 Td (Mostre um laço for percorrendo a lista e explique que createElement cria elementos para) Tj ET
+BT /F1 10 Tf 50 621 Td (exibir dados na página. Ao criar texto, textContent evita interpretar o conteúdo como) Tj ET
+BT /F1 10 Tf 50 606 Td (HTML.) Tj ET
+BT /F1 10 Tf 50 584 Td (Explique que JSON transforma os dados para armazenamento e que eles permanecem no mesmo) Tj ET
+BT /F1 10 Tf 50 569 Td (navegador após recarregar. Cada integrante deve apresentar as partes que realmente) Tj ET
+BT /F1 10 Tf 50 554 Td (desenvolveu.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000129 00000 n 
+0000000226 00000 n 
+0000000328 00000 n 
+0000003978 00000 n 
+0000004114 00000 n 
+0000005432 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+5568
+%%EOF
