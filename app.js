@@ -1,4 +1,3 @@
-// Os nomes das chaves separam os dados deste projeto dos outros sites.
 var chaveUsuarios = "papelIdeia_usuarios";
 var chaveProdutos = "papelIdeia_produtos";
 var chaveCarrinho = "papelIdeia_carrinho";
@@ -6,7 +5,6 @@ var chaveSessao = "papelIdeia_sessao";
 var senhaDemonstrativa = "teste123";
 var produtoAtual = null;
 
-// Inicia somente o conteúdo correspondente à página aberta.
 function iniciarPagina(pagina) {
     mostrarUsuario();
 
@@ -21,7 +19,6 @@ function iniciarPagina(pagina) {
     }
 }
 
-// JSON transforma o texto do localStorage de volta em um array.
 function lerDados(chave) {
     try {
         var texto = localStorage.getItem(chave);
@@ -60,7 +57,6 @@ function mostrarMensagem(id, texto, erro) {
     }
 }
 
-// textContent mostra o que foi digitado como texto, sem executar HTML.
 function criarTexto(tipo, texto, classe) {
     var elemento = document.createElement(tipo);
     elemento.textContent = texto;
@@ -137,7 +133,6 @@ function entrar() {
             throw "Senha incorreta. A senha demonstrativa é teste123.";
         }
 
-        // A sessão guarda apenas nome e e-mail. Nenhuma senha é salva.
         if (salvarDados(chaveSessao, [usuario])) {
             document.getElementById("senhaAcesso").value = "";
             mostrarUsuario();
@@ -171,7 +166,6 @@ function sair() {
     }
 }
 
-// As imagens devem estar dentro da pasta imagens do próprio projeto.
 function caminhoImagemValido(caminho) {
     var caminhoMinusculo = caminho.toLowerCase();
     var extensao = caminhoMinusculo.substring(caminhoMinusculo.lastIndexOf("."));
@@ -182,7 +176,6 @@ function caminhoImagemValido(caminho) {
 }
 
 function imagemIndisponivel(imagem) {
-    // Evita repetir o evento se até a imagem padrão estiver faltando.
     imagem.onerror = null;
     imagem.src = "imagens/indisponivel.svg";
     imagem.alt = "Imagem indisponível";
@@ -223,7 +216,6 @@ function atualizarPrevia() {
     }
 }
 
-// O contador continua salvo mesmo quando um produto é removido.
 function gerarId() {
     var ultimoId = Number(localStorage.getItem("papelIdeia_ultimoId"));
     var id = new Date().getTime();
@@ -346,7 +338,6 @@ function removerProduto(id) {
 }
 
 function mostrarDetalhe() {
-    // O parâmetro id no link identifica o produto escolhido na página inicial.
     var parametros = new URLSearchParams(window.location.search);
     var id = Number(parametros.get("id"));
     var produtos = lerDados(chaveProdutos);
@@ -379,7 +370,6 @@ function mostrarDetalhe() {
 function comprar() {
     var quantidade = Number(document.getElementById("quantidadeProduto").value);
     try {
-        // Confere novamente o catálogo caso o produto tenha sido removido em outra aba.
         mostrarDetalhe();
         if (produtoAtual == null) {
             throw "Este produto não está mais disponível no catálogo.";
@@ -399,7 +389,6 @@ function comprar() {
             }
         }
         if (!encontrado) {
-            // Copia os dados: remover o catálogo não remove o item do carrinho.
             var item = {
                 produtoId: produtoAtual.id,
                 nome: produtoAtual.nome,
@@ -429,7 +418,6 @@ function mostrarCarrinho() {
     }
     for (var i = 0; i < carrinho.length; i++) {
         var item = carrinho[i];
-        // Calcula em centavos para evitar diferenças de arredondamento.
         var subtotalCentavos = Math.round(item.preco * 100) * item.quantidade;
         totalCentavos += subtotalCentavos;
         unidades += item.quantidade;
